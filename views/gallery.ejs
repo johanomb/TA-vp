@@ -28,6 +28,9 @@
 		</div>
 	</dialog>
 	
+	<!-- Galerii lehtede navigatsioon -->
+	<p><%- links %></p>
+	
 	<div id="gallery" class="gallery">
 		<% galleryData.forEach(function(image){ %>
 		  <img src="<%=imagehref + image.src%>" alt="<%=image.alt%>" class="thumbs" data-id="<%=image.id%>" data-file_name="<%=image.src%>" data-privacy="<%=image.privacy%>">

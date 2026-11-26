@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+	<meta charset="utf-8">
+	<title>Johanna Nomberg, veebiprogrammeerimine</title>
+	<link rel="stylesheet" href="/style/gallery.css">
+	<script src="/script/gallery.js" defer></script>
+</head>
+<body>
+	<img src="../pic/veebiprogrammeerimine_2026_TA.png" alt="">	
+	<h1>Fotode muutmine</h1>
+	<p>Siin on võimalik muuta salvestatud fotosid.</p>
+	<p>Sisse logitud kasutaja: <%=firstname%>.</p>
+	<hr>	
+	<ul>
+		<li><a href="/home">Avalehele</a></li>
+		<li><a href="/logout">Logi välja</a></li>
+		<li><a href="/personalGallery/1">Tagasi galeriisse</a></li>
+	</ul>
+	<img src="<%= imagehref %><%= photo.file_name %>" alt="<%= photo.alt_text %>">
+	<form action="/personalGallery/edit/<%= photo.id %>" method="POST">
+		<label for="altInput">Foto alternatiivtekst (alt)</label>
+		<input id="altInput" name="altInput" type="text" value="<%= photo.alt_text || '' %>">
+		<br>
+		<input id="privacyInput1" name="privacyInput" type="radio" value="1" <%= photo.privacy == 1 ? 'checked' : '' %>>
+		<label for="privacyInput1">Privaatne (ainult ise näen)</label>
+		<br>
+		<input id="privacyInput2" name="privacyInput" type="radio" value="2" <%= photo.privacy == 2 ? 'checked' : '' %>>
+		<label for="privacyInput2">Sisseloginud kasutajatele</label>
+		<br>
+		<input id="privacyInput3" name="privacyInput" type="radio" value="3" <%= photo.privacy == 3 ? 'checked' : '' %>>
+		<label for="privacyInput3">Avalik (kõik näevad)</label>
+		<br>
+		<input id="photoSubmit" name="photoSubmit" type="submit" value="Salvesta muudatused">
+	</form>
+	<form action="/personalGallery/edit/<%= photo.id %>" method="POST">
+		<input type="submit" name="photoDelete" value="Kustuta foto">
+	</form>
+</body>
+</html>

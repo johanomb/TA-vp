@@ -3,7 +3,7 @@ exports.isLogin = async function(req, res, next){
 	//kui on sessioon olemas
 	if(req.session != null){
 		if(req.session.userId){
-			console.log('Sisseloginud kasutaja :' + req.session.userId);
+			//console.log('Sisseloginud kasutaja :' + req.session.userId);
 			let conn;
             try {
                 conn = await mysql.createConnection({

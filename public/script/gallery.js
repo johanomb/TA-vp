@@ -10,6 +10,10 @@ window.onload = function(){
 function openModal(e){
 	document.querySelector("#modalImage").src = "/gallery/normal/" + e.target.dataset.file_name;
 	document.querySelector("#modalCaption").innerHTML = e.target.alt;
+	let editLink = document.querySelector("#editPhotoLink");
+	if (editLink) {
+		editLink.href = "/personalGallery/edit/" + e.target.dataset.id;
+	}
 	let privacy = e.target.dataset.privacy;
 	if (privacy == 1) {
 		document.querySelector("#modalPrivacy").innerHTML = "Privaatsus: Privaatne";

@@ -134,9 +134,30 @@ app.use('/eestifilm', eestifilmRouter);
 const galleryPhotoUploadRouter = require('./routes/galleryPhotoUploadRoutes')
 app.use('/galleryPhotoUpload', galleryPhotoUploadRouter);
 
+//avalik galerii
 const galleryRouter = require('./routes/galleryRoutes')
 app.use('/gallery', galleryRouter);
 
+
+
+/* Dünaamilise parameetri abil luua üks leht oma üleslaetud fotode andmete muutmiseks.
+
+Lisage galerii, mis näitab vaid sisseloginud kasutaja oma pilte (kellel pole veel olemas).
+
+Tehke nii, et iga pilt oleks lingiks ja viiks lehele aadressiga ...omagalerii .../edit/:id
+Kus id on foto id
+
+Sellel "edit" lehel tuleb fotot näidata ning lisaks peab olema vorm, kus saab valida privacy ja alt-teksti. Vormis tuleb senised väärtused juba valmis panna.
+
+Submit nupu vajutamisel tuleb post marsruudis teha andmetabelis andmete muutmine - UPDATE käsk. Seejuures tuleks enne muutmist kontrollida, kas see pilt ikka tõesti on teie oma. Ehk siis andmebaasist user_id ja sessioonimuutuja userId peavad kattuma. Veel parem, võõrast pilti isegi ei üritata näidata.
+
+Andmeid muudab SQL käsk UPDATE, näiteks: UPDATE galleryphotos SET privacy = ?, alttext=? WHERE id=?
+
+Võimaldage ka foto "kustutamist". Selleks tuleb andmebaasis "deleted" väljale panna kustutamise hetke aeg. Seda teeb SQL funktsioon NOW(). Seega on see muutus vaja SQL lausesse kirjutada. See tähendab, et lihtsalt andmete muutmisel on vaja üht SQL lauset ja kustutamisel teist. Võite andmete vormi lisada näiteks märkeruudu "deleted", mille märkimise puhul valitakse kustutamise lause. Võite ka teha teise vormi samale lehele, kus on vaid submit nupp nimega näiteks "photoDelete". Kontrolleris saate siis IF lausega uurida, kumba nuppu vajutati (muutmine või kustutamine).
+
+Kustutab näiteks käsk: UPDATE galleryphotos SET deleted = NOW() WHERE id=? */
+
+//isiklik galerii
 const personalGalleryRouter = require('./routes/personalGalleryRoutes')
 app.use('/personalGallery', personalGalleryRouter);
 

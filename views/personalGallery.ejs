@@ -24,14 +24,16 @@
 				<p id="modalCaption"></p>
 				<img id="modalImage" src="../pic/empty.png" alt="galeriipilt">
 				<p id="modalPrivacy"></p>
+				<a id="editPhotoLink" href="#">Muuda pilti</a>
 			</div>
 		</div>
 	</dialog>
 	
+	<p><%- personalLinks %></p>
+	
 	<div id="gallery" class="gallery">
 		<% galleryData.forEach(function(image){ %>
-		  <img src="<%=imagehref + image.src%>" alt="<%=image.alt%>" class="thumbs" data-id="<%=image.id%>" data-file_name="<%=image.src%>" data-privacy="<%=image.privacy%>">
-		<% }); %>
+			<img src="<%= imagehref + image.src %>" alt="<%= image.alt %>" class="thumbs" data-id="<%= image.id %>" data-file_name="<%= image.src %>" data-privacy="<%= image.privacy %>"><% }); %>
 	</div>
 </body>
 </html>

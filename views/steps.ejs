@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+	<meta charset="utf-8">
+	<title>Johanna Nomberg, sammude väljakutse</title>
+</head>
+<body>
+	<img src="pic/veebiprogrammeerimine_2026_TA.png" alt="">	
+	<h1>Johanna Nomberg, sammude väljakutse</h1>
+	<p>See leht on loodud veebiprogrammeerimise kursusel <a href="https://www.tlu.ee">Tallinna Ülikoolis</a> ning ei sislda tõsiseltvõetavat sisu!</p>
+	<p>Esialgu tutvusime lihtsalt HTML keelega, peatselt programmeerimisega.</p>	
+	<p>Täna on <%= dateNow %> ja kell <%= timeNow %>.</p>
+	<hr>
+	<h2>Kolm parimat tulemust: </h2>
+	<% topResults.forEach(function(result) { %>
+		<p><%= result.participant_number %>. osaleja on teinud <%= result.maxSteps %> sammu.</p>
+	<% }); %>
+	<hr>
+	<p>Sisesta enda sammude väljakutse. <%= notice %></p>
+	<form method="POST">
+		<label for="participantNumberInput">Osaleja number</label>
+		<input id="participantNumberInput" name="participantNumberInput" type="text" placeholder="Osaleja number ..." required>
+		<br>
+		<label for="dateInput">Kuupäev</label>
+		<input id="dateInput" name="dateInput" type="date" value="<%= todayDate %>" required>
+		<br>
+		<label for="stepInput">Sammude arv</label>
+		<input id="stepInput" name="stepInput" type="text" placeholder="Sammude arv ..." required>
+		<br>
+		<input id="stepSubmit" name="stepSubmit" type="submit" value="salvesta">
+	</form>
+	<hr>
+	<% if (participantResults) { %>
+		<h2>Kõik osaleja varasemad tulemused: </h2>
+		<% participantResults.forEach(function(result) { %>
+			<p><%= result.date %> kuupäeval tegid <%= result.step_count %> sammu.</p>
+		<% }); %>
+	<% } %>
+</body>
+</html>
